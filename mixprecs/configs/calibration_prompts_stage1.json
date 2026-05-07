@@ -1,0 +1,8 @@
+{
+  "prompts": [
+    "Qwen is a large language model for reasoning and coding.",
+    "Mixed precision quantization can reduce memory while preserving model accuracy.",
+    "The quick brown fox jumps over the lazy dog.",
+    "Explain why activation quantization can be harder than weight-only quantization."
+  ]
+}

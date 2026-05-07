@@ -1,0 +1,39 @@
+{
+  "backend": {
+    "name": "stage1_fake_quant",
+    "target_runtime": "unknown"
+  },
+  "rules": {
+    "qkv_same_precision": true,
+    "gate_up_same_precision": true,
+    "max_precisions_per_layer": 2
+  },
+  "supported_options": {
+    "W4A4_INT": {
+      "fake_quant": true,
+      "export": false,
+      "runtime": false,
+      "reason": "Stage 1 research-only option unless backend kernel is confirmed."
+    },
+    "W4A8_INT": {
+      "fake_quant": true,
+      "export": false,
+      "runtime": false
+    },
+    "W8A8_INT": {
+      "fake_quant": true,
+      "export": false,
+      "runtime": false
+    },
+    "W16A16": {
+      "fake_quant": true,
+      "export": true,
+      "runtime": true
+    }
+  },
+  "shape_rules": {
+    "default_group_size": 128,
+    "require_k_multiple_of": 128,
+    "require_n_multiple_of": 64
+  }
+}

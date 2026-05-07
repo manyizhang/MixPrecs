@@ -1,0 +1,99 @@
+{
+  "precision_options": [
+    {
+      "name": "W4A4_INT",
+      "display": "W4A4",
+      "weight": {
+        "dtype": "int4",
+        "bits": 4,
+        "granularity": "per_group",
+        "group_size": 128,
+        "scale_dtype": "fp16",
+        "zero_point": false
+      },
+      "activation": {
+        "dtype": "int4",
+        "bits": 4,
+        "granularity": "per_token",
+        "dynamic": true,
+        "scale_dtype": "fp16",
+        "zero_point": false
+      },
+      "backend_status": {
+        "fake_quant": "supported",
+        "export": "unknown",
+        "runtime_kernel": "unknown",
+        "runtime_profile": "unknown"
+      }
+    },
+    {
+      "name": "W4A8_INT",
+      "display": "W4A8",
+      "weight": {
+        "dtype": "int4",
+        "bits": 4,
+        "granularity": "per_group",
+        "group_size": 128,
+        "scale_dtype": "fp16",
+        "zero_point": false
+      },
+      "activation": {
+        "dtype": "int8",
+        "bits": 8,
+        "granularity": "per_token",
+        "dynamic": true,
+        "scale_dtype": "fp16",
+        "zero_point": false
+      },
+      "backend_status": {
+        "fake_quant": "supported",
+        "export": "unknown",
+        "runtime_kernel": "unknown",
+        "runtime_profile": "unknown"
+      }
+    },
+    {
+      "name": "W8A8_INT",
+      "display": "W8A8",
+      "weight": {
+        "dtype": "int8",
+        "bits": 8,
+        "granularity": "per_channel",
+        "scale_dtype": "fp16",
+        "zero_point": false
+      },
+      "activation": {
+        "dtype": "int8",
+        "bits": 8,
+        "granularity": "per_token",
+        "dynamic": true,
+        "scale_dtype": "fp16",
+        "zero_point": false
+      },
+      "backend_status": {
+        "fake_quant": "supported",
+        "export": "unknown",
+        "runtime_kernel": "unknown",
+        "runtime_profile": "unknown"
+      }
+    },
+    {
+      "name": "W16A16",
+      "display": "W16A16",
+      "weight": {
+        "dtype": "bf16",
+        "bits": 16
+      },
+      "activation": {
+        "dtype": "bf16",
+        "bits": 16
+      },
+      "backend_status": {
+        "fake_quant": "supported",
+        "export": "supported",
+        "runtime_kernel": "supported",
+        "runtime_profile": "supported"
+      }
+    }
+  ]
+}

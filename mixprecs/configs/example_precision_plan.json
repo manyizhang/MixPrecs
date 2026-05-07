@@ -1,0 +1,86 @@
+{
+  "model": "example-dense-llm",
+  "target": {
+    "avg_bpw": 6.0
+  },
+  "summary": {},
+  "metadata": {
+    "stage": "stage1-example"
+  },
+  "groups": [
+    {
+      "name": "model.layers.0.attn.qkv",
+      "modules": [
+        "model.layers.0.self_attn.q_proj",
+        "model.layers.0.self_attn.k_proj",
+        "model.layers.0.self_attn.v_proj"
+      ],
+      "precision": "W8A8_INT",
+      "option": {
+        "name": "W8A8_INT",
+        "display": "W8A8",
+        "weight": {
+          "dtype": "int8",
+          "bits": 8,
+          "granularity": "per_channel",
+          "scale_dtype": "fp16",
+          "zero_point": false
+        },
+        "activation": {
+          "dtype": "int8",
+          "bits": 8,
+          "granularity": "per_token",
+          "dynamic": true,
+          "scale_dtype": "fp16",
+          "zero_point": false
+        },
+        "backend_status": {
+          "fake_quant": "supported",
+          "export": "unknown",
+          "runtime_kernel": "unknown",
+          "runtime_profile": "unknown"
+        }
+      },
+      "num_params": 1000,
+      "effective_bpw": 8.125,
+      "support_level": "fake_quant_only"
+    },
+    {
+      "name": "model.layers.0.mlp.gate_up",
+      "modules": [
+        "model.layers.0.mlp.gate_proj",
+        "model.layers.0.mlp.up_proj"
+      ],
+      "precision": "W4A8_INT",
+      "option": {
+        "name": "W4A8_INT",
+        "display": "W4A8",
+        "weight": {
+          "dtype": "int4",
+          "bits": 4,
+          "granularity": "per_group",
+          "group_size": 128,
+          "scale_dtype": "fp16",
+          "zero_point": false
+        },
+        "activation": {
+          "dtype": "int8",
+          "bits": 8,
+          "granularity": "per_token",
+          "dynamic": true,
+          "scale_dtype": "fp16",
+          "zero_point": false
+        },
+        "backend_status": {
+          "fake_quant": "supported",
+          "export": "unknown",
+          "runtime_kernel": "unknown",
+          "runtime_profile": "unknown"
+        }
+      },
+      "num_params": 1000,
+      "effective_bpw": 4.125,
+      "support_level": "fake_quant_only"
+    }
+  ]
+}
